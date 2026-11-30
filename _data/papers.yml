@@ -98,8 +98,10 @@ list:
       affiliation: ENS de Lyon
     - name: Pierre Biscaye
       affiliation: Université Clermont Auvergne
+      url: https://www.pierrebiscaye.com/
     - name: Jules Gazeaud
       affiliation: Université Clermont Auvergne
+      url: https://www.julesgazeaud.com/
     - name: Nada Rostom
       affiliation: University of Antwerp
   status: Data analysis in progress
@@ -145,6 +147,7 @@ list:
   coauthors:
     - name: Joël Cariolle
       affiliation: FERDI
+      url: https://joelcariolle.github.io/
   status: Data analysis in progress
   abstract: >-
     Digital trade is often framed as weightless, yet worker-side access to
@@ -171,6 +174,7 @@ list:
   coauthors:
     - name: Pierre Biscaye
       affiliation: Université Clermont Auvergne
+      url: https://www.pierrebiscaye.com/
   status: Early-stage project
   topics: [agriculture]
 
@@ -179,7 +183,10 @@ list:
   title: "Public Policies to Reduce the Impacts of the Food Sector on Biodiversity"
   coauthors:
     - name: Céline Bonnet
+      url: https://www.tse-fr.eu/people/celine-bonnet
     - name: Zohra Bouamra-Mechemache
+      url: https://www.tse-fr.eu/people/zohra-bouamra-mechemache
     - name: Clélia Sirami
     - name: Marine Coinon
+      url: https://sites.google.com/view/marine-coinon
   topics: [agriculture]
