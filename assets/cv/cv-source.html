@@ -1,350 +1,456 @@
 <!DOCTYPE html>
 <!--
   SOURCE OF THE CV PDF (assets/cv/Ibrahim_Goni_CV.pdf)
-  Layout follows the Harvard academic CV conventions: one serif face
-  (EB Garamond, in fonts/), reverse-chronological sections, institution and
-  place on the first line, degree or role and dates on the second.
 
-  To regenerate the PDF after editing this file:
-  1. Open this file in Chrome or Edge (double-click it).
-  2. Ctrl+P (Cmd+P on Mac) - Destination "Save as PDF" - Paper size A4 -
-     Margins "Default" - UNTICK "Headers and footers" - tick "Background graphics".
-  3. Save as Ibrahim_Goni_CV.pdf in assets/cv/.
-  Page numbers are produced by the @page rules below.
+  Same visual identity as the website: Fraunces (name), Source Serif 4 (text)
+  and Source Sans 3 (dates, labels), navy and gold. Static cuts of these fonts
+  are in fonts/ so that the PDF embeds real TrueType fonts.
+  Layout: a label column (dates, places, statuses, field names) and a content
+  column, joined by a thin timeline with a gold mark for each entry.
+
+  To rebuild the PDF after editing this file, from the repository root:
+      node _tools/build_cv.js
+      python _tools/cv_metadata.py
+  (A4, a bookmark for every section, tagged PDF, document properties.)
+  Opening this file in Chrome and printing to PDF (A4, margins "Default",
+  headers and footers off, background graphics on) gives the same layout
+  without bookmarks.
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Ibrahim Goni Abdoulkadiri — Curriculum Vitae</title>
+<meta name="author" content="Ibrahim Goni Abdoulkadiri">
 <style>
-  @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
-  @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
-  @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
-  @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
-  @font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; src: url("fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: normal; src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: italic; src: url("fonts/source-serif-4-latin-600-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: italic; src: url("fonts/source-sans-3-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+
+  :root {
+    --navy: #003262;
+    --navy-bright: #0d5aa3;
+    --gold: #b8862c;
+    --gold-text: #8a6419;
+    --ink: #191c20;
+    --body: #2a2f35;
+    --muted: #565e68;
+    --faint: #6b737d;
+    --rule: #cfd8e4;
+    --label: 24mm;      /* width of the label column (dates, places, field names) */
+    --gutter: 4.4mm;    /* space on each side of the timeline */
+  }
 
   @page {
     size: A4;
-    margin: 14mm 17mm 15mm;
+    margin: 14mm 16mm 15mm;
     @bottom-left {
-      content: "Ibrahim Goni Abdoulkadiri · Curriculum Vitae · November 2026";
-      font-family: "EB Garamond", Garamond, serif;
-      font-size: 8.5pt;
-      color: #7a7a7a;
+      content: "Ibrahim Goni Abdoulkadiri  ·  Curriculum Vitae";
+      font-family: "Source Sans 3", sans-serif; font-size: 7.4pt; letter-spacing: 0.02em; color: #7a838e;
     }
     @bottom-right {
-      content: counter(page) " / " counter(pages);
-      font-family: "EB Garamond", Garamond, serif;
-      font-size: 8.5pt;
-      color: #7a7a7a;
+      content: "Updated November 2026  ·  " counter(page) " / " counter(pages);
+      font-family: "Source Sans 3", sans-serif; font-size: 7.4pt; letter-spacing: 0.02em; color: #7a838e;
     }
   }
+  @page :first { margin-top: 0; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  :root { --accent: #1f3a68; }
-
   body {
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-    font-size: 10.5pt;
-    line-height: 1.24;
-    color: #111;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 9.5pt;
+    line-height: 1.36;
+    color: var(--body);
     font-variant-numeric: lining-nums;
     font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+    text-wrap: pretty;
   }
 
   @media screen {
-    body { max-width: 210mm; margin: 24px auto; padding: 15mm 17mm; background: #fff; box-shadow: 0 0 0 1px #ddd; }
-    html { background: #f3f3f3; }
+    html { background: #e9edf2; }
+    body { width: 210mm; margin: 24px auto; padding: 0 16mm 15mm; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12); }
   }
 
   a { color: inherit; text-decoration: none; }
+  .lk { color: var(--navy); }
 
-  /* ------------------------------------------------------------- header */
-  header { text-align: center; margin-bottom: 9pt; }
-  .name { font-size: 21pt; font-weight: 600; letter-spacing: 0.05em; font-variant: small-caps; line-height: 1.1; color: var(--accent); }
-  .subtitle { font-size: 11.5pt; font-style: italic; margin-top: 1pt; }
-  .contact-grid {
-    display: flex; justify-content: space-between; gap: 18pt;
-    margin-top: 7pt; padding-top: 5pt;
-    border-top: 0.8pt solid var(--accent);
-    font-size: 9.8pt; line-height: 1.38; text-align: left;
+  /* ------------------------------------------------------------ header */
+  .hd { padding-top: 12.5mm; margin-bottom: 3.5mm; position: relative; }
+  .hd::before {                       /* the website's signature bar */
+    content: ""; position: absolute; top: 0; left: -16mm; right: -16mm; height: 3.2pt;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-bright) 55%, var(--gold) 100%);
   }
-  .c-right { text-align: right; }
-  .c-sub { font-style: italic; color: #333; }
-  .contact-grid .sep { margin: 0 5pt; color: #888; }
+  .hd-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+  .kicker {
+    font-family: "Source Sans 3", sans-serif; font-size: 7.6pt; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 1.5pt;
+  }
+  .name {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 25pt; line-height: 1.08;
+    letter-spacing: -0.005em; color: var(--navy);
+  }
+  .name::after { content: "."; color: var(--gold); }
+  .affil { margin-top: 5pt; font-size: 9pt; line-height: 1.42; color: var(--muted); }
+  .affil b { font-weight: 600; color: var(--ink); }
+
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 2.5pt; color: var(--navy); flex: none; margin-top: 2pt; }
+  .qr svg { width: 17.5mm; height: 17.5mm; display: block; }
+  .qr span { font-family: "Source Sans 3", sans-serif; font-size: 6.4pt; letter-spacing: 0.08em; color: var(--faint); }
+
+  .hd-contact {
+    display: flex; flex-wrap: wrap; gap: 2pt 13pt; margin-top: 7pt; padding-top: 5.5pt;
+    border-top: 0.6pt solid var(--rule);
+    font-family: "Source Sans 3", sans-serif; font-size: 8.4pt; color: var(--ink);
+  }
+  .hd-contact span { display: inline-flex; align-items: center; gap: 4pt; white-space: nowrap; }
+  .hd-contact svg { width: 8.6pt; height: 8.6pt; color: var(--gold); flex: none; }
+  .hd-contact a { color: var(--navy); }
 
   /* ----------------------------------------------------------- sections */
   h2 {
-    font-size: 11.5pt;
-    font-weight: 700;
-    font-variant: small-caps;
-    letter-spacing: 0.07em;
-    color: var(--accent);
-    border-bottom: 0.6pt solid var(--accent);
-    padding-bottom: 1pt;
-    margin: 8.5pt 0 3.5pt;
+    display: flex; align-items: center; gap: 6.5pt;
+    font-family: "Source Sans 3", sans-serif; font-size: 8.3pt; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy);
+    margin: 10pt 0 5.5pt;
     break-after: avoid;
   }
-
-  .entry { margin-bottom: 4pt; break-inside: avoid; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14pt; }
-  .row .l { flex: 1; }
-  .row .r { white-space: nowrap; text-align: right; }
-  .org { font-weight: 700; }
-  .role { font-style: italic; }
-  .detail { margin-top: 1pt; }
-  .honors { font-size: 10pt; }
-  .honors .sep { margin: 0 6pt; color: #888; }
-  .conc { font-style: italic; }
-  .edu-note { font-size: 8.5pt; font-style: italic; color: #555; margin-top: 1pt; }
-  .edu-note em { font-style: normal; }
-
-  ul.bul { list-style: none; margin-top: 1.5pt; }
-  ul.bul li { position: relative; padding-left: 11pt; margin-bottom: 1pt; font-size: 10pt; }
-  ul.bul li::before { content: "•"; position: absolute; left: 2pt; top: 0; }
-
-  .paper { margin-bottom: 4pt; break-inside: avoid; }
-  .paper-title { font-weight: 600; }
-  a.paper-title { color: #111; text-decoration: underline; text-decoration-color: #9aa7bd; text-decoration-thickness: 0.5pt; text-underline-offset: 2pt; }
-  .paper .meta { font-size: 10pt; }
-  .paper .status { font-style: italic; font-size: 10pt; }
-  .abstract { font-size: 9.5pt; line-height: 1.27; margin-top: 2pt; text-align: justify; hyphens: auto; }
-  .abstract .lbl { font-style: italic; }
-
-  .yr { display: flex; gap: 12pt; margin-bottom: 2.5pt; break-inside: avoid; }
-  .yr .y { flex: 0 0 34pt; font-weight: 600; }
-  .yr .b { flex: 1; }
-  .yr .b div + div { margin-top: 1pt; }
-  .sched { font-style: italic; color: #444; }
-
-  /* clickable tags: links to the draft and to the course materials */
-  .pills { float: right; margin-left: 8pt; }
-  .pill {
-    float: right; margin: 1.2pt 0 0 5pt;
-    font-size: 7.4pt; font-weight: 600; font-style: normal;
-    letter-spacing: 0.09em; text-transform: uppercase; line-height: 1;
-    color: var(--accent); border: 0.6pt solid var(--accent); border-radius: 6pt;
-    padding: 1.6pt 5pt 1.2pt;
+  h2::before { content: ""; width: 4.6pt; height: 4.6pt; background: var(--gold); transform: rotate(45deg); flex: none; margin-left: 0.8pt; }
+  h2::after { content: ""; flex: 1; border-top: 0.6pt solid var(--rule); }
+  .sec-note {
+    float: right; margin: -15.4pt 0 0; padding-left: 6pt; background: #fff; position: relative;
+    font-family: "Source Sans 3", sans-serif; font-size: 7.6pt; color: var(--faint);
   }
-  .pills .pill { float: none; display: inline-block; margin: 1.2pt 0 0 5pt; }
+  .sec-note a { color: var(--navy); }
 
-  .kv { display: flex; gap: 10pt; margin-bottom: 2.5pt; }
-  .kv .k { flex: 0 0 74pt; font-weight: 600; }
-  .kv .v { flex: 1; }
+  /* An entry: label column | timeline | content */
+  .e { display: grid; grid-template-columns: var(--label) 1fr; break-inside: avoid; }
+  .e > .w {
+    font-family: "Source Sans 3", sans-serif; font-size: 7.9pt; line-height: 1.3; font-variant-numeric: tabular-nums;
+    color: var(--muted); text-align: right; padding: 1.6pt var(--gutter) 0 0;
+  }
+  .e > .w .sub { display: block; font-size: 7pt; line-height: 1.25; color: var(--faint); margin-top: 1.2pt; }
+  .e > .c { position: relative; border-left: 0.6pt solid var(--rule); padding: 0 0 6pt var(--gutter); }
+  .e > .c::before {
+    content: ""; position: absolute; left: -3pt; top: 3.4pt; width: 5.4pt; height: 5.4pt;
+    border-radius: 50%; background: #fff; border: 1.3pt solid var(--gold);
+  }
+  .e.last > .c { padding-bottom: 1pt; }
+  .e.tight > .c { padding-bottom: 3.2pt; }
 
-  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 2pt; }
-  .refs .rn { font-weight: 700; }
-  .refs div { font-size: 10pt; line-height: 1.32; }
+  .t { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .t .l { flex: 1; }
+  .t .r { white-space: nowrap; }
+  .ttl { font-weight: 600; color: var(--ink); }
+  .role { font-style: italic; }
+  .line { margin-top: 1.2pt; }
+  .tag {
+    display: inline-block; font-family: "Source Sans 3", sans-serif; font-size: 6.5pt; font-weight: 700;
+    letter-spacing: 0.11em; text-transform: uppercase; color: var(--gold-text); margin-right: 5pt;
+  }
+  .rank {
+    font-family: "Source Sans 3", sans-serif; font-size: 6.9pt; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold-text);
+  }
+  .mid { color: var(--faint); margin: 0 4pt; }
+  .conc { font-style: italic; }
+  .conc-row { margin-top: 1.2pt; padding-left: 9pt; position: relative; }
+  .conc-row::before { content: ""; position: absolute; left: 1.2pt; top: 4.6pt; width: 3pt; height: 3pt; background: var(--navy); border-radius: 50%; opacity: 0.55; }
 
-  .sep2 { display: inline-block; width: 16pt; }
-  .h2-note { float: right; font-variant: normal; font-weight: 400; font-style: italic; letter-spacing: 0; font-size: 9.5pt; color: #444; padding-top: 1.5pt; }
-  .updated { margin-top: 10pt; font-size: 8.5pt; color: #888; text-align: right; font-style: italic; }
+  ul.b { list-style: none; margin-top: 1.5pt; }
+  ul.b li { position: relative; padding-left: 9pt; font-size: 9.1pt; }
+  ul.b li + li { margin-top: 1pt; }
+  ul.b li::before { content: ""; position: absolute; left: 1.2pt; top: 4.6pt; width: 3pt; height: 3pt; background: var(--navy); border-radius: 50%; opacity: 0.55; }
+
+  /* papers */
+  .ptitle { font-weight: 600; font-size: 9.9pt; color: var(--ink); line-height: 1.3; }
+  a.ptitle { color: var(--navy); }
+  .coau { margin-top: 1pt; font-size: 9pt; color: var(--muted); }
+  .coau a { color: var(--navy); }
+  .abs { margin-top: 3pt; font-size: 8.85pt; line-height: 1.4; color: var(--body); text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+  .abs .lbl { font-style: italic; color: var(--muted); }
+  .pres { margin-top: 3.5pt; font-family: "Source Sans 3", sans-serif; font-size: 7.9pt; line-height: 1.45; color: var(--muted); }
+  .pres .sep { color: #a3acb8; margin: 0 3.5pt; }
+  .soon { font-style: italic; color: var(--gold-text); }
+  .acts { margin-top: 4pt; display: flex; gap: 4pt; }
+  .pill {
+    display: inline-block; font-family: "Source Sans 3", sans-serif; font-size: 6.5pt; font-weight: 700;
+    letter-spacing: 0.11em; text-transform: uppercase; line-height: 1; color: var(--navy);
+    border: 0.6pt solid var(--navy); border-radius: 6pt; padding: 1.9pt 5.2pt 1.6pt;
+  }
+  .pill.solid { background: var(--navy); color: #fff; }
+  .t .pill { position: relative; top: -0.6pt; }
+
+  /* label : value rows (fields, skills) */
+  .kv { display: grid; grid-template-columns: var(--label) 1fr; }
+  .kv > .k {
+    font-family: "Source Sans 3", sans-serif; font-size: 7.9pt; font-weight: 600; color: var(--navy);
+    text-align: right; padding: 1.4pt var(--gutter) 0 0;
+  }
+  .kv > .v { padding: 0 0 2.6pt var(--gutter); }
+
+  /* references */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; padding-left: calc(var(--label) + var(--gutter)); break-inside: avoid; }
+  .refs .rn { font-weight: 600; color: var(--ink); }
+  .refs .rn a { color: var(--navy); }
+  .refs div { font-size: 9pt; line-height: 1.42; }
+  .refs .fr { color: var(--muted); }
+  .refs .rmail { font-family: "Source Sans 3", sans-serif; font-size: 8.2pt; }
+  .refs .rmail a { color: var(--navy); }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="name">Ibrahim Goni Abdoulkadiri</div>
-  <div class="subtitle">Ph.D. Candidate in Development Economics</div>
-  <div class="contact-grid">
-    <div class="c-left">
-      Université Clermont Auvergne, CNRS, IRD, CERDI<br>
-      <span class="c-sub">Center for Studies and Research on International Development</span><br>
-      26 avenue Léon Blum, 63000 Clermont-Ferrand, France
+<header class="hd">
+  <div class="hd-main">
+    <div>
+      <p class="kicker">Ph.D. Candidate in Development Economics</p>
+      <h1 class="name">Ibrahim Goni Abdoulkadiri</h1>
+      <p class="affil"><b><a href="https://cerdi.uca.fr/english-version">CERDI</a></b> — Center for Studies and Research on International Development<br>
+      Université Clermont Auvergne, CNRS, IRD<span class="mid">·</span>26 avenue Léon Blum, 63000 Clermont-Ferrand, France</p>
     </div>
-    <div class="c-right">
-      +33 7 49 93 78 63<br>
-      <a href="mailto:Ibrahim_Goni.ABDOULKADIRI@doctorant.uca.fr">Ibrahim_Goni.ABDOULKADIRI@doctorant.uca.fr</a><br>
-      <a href="mailto:ibrahimgoni02@gmail.com">ibrahimgoni02@gmail.com</a><span class="sep">·</span><a href="https://ibgoni.github.io/">ibgoni.github.io</a>
-    </div>
+    <a class="qr" href="https://ibgoni.github.io/" aria-label="Website: ibgoni.github.io"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25"><path stroke="currentColor" d="M0 0.5h7m1 0h1m1 0h4m4 0h7m-25 1h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h4m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m1 0h1m6 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h3m1 0h4m-17 1h1m2 0h6m2 0h1m2 0h4m2 0h1m1 0h3m-25 1h1m2 0h1m4 0h3m1 0h1m2 0h1m3 0h5m-21 1h2m1 0h1m1 0h2m5 0h1m1 0h5m2 0h1m-25 1h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h2m1 0h1m2 0h5m-25 1h5m1 0h3m2 0h2m3 0h1m1 0h2m4 0h1m-25 1h3m1 0h1m2 0h4m2 0h3m4 0h1m2 0h1m-24 1h2m1 0h1m2 0h3m2 0h2m2 0h1m1 0h2m1 0h5m-25 1h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h2m2 0h2m1 0h1m2 0h3m1 0h5m1 0h2m-16 1h1m2 0h3m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h5m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h2m2 0h5m-25 1h1m5 0h1m3 0h1m3 0h1m4 0h2m1 0h3m-25 1h7m1 0h1m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1"/></svg><span>SCAN · WEBSITE</span></a>
+  </div>
+  <div class="hd-contact">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><a href="mailto:Ibrahim_Goni.ABDOULKADIRI@doctorant.uca.fr">Ibrahim_Goni.ABDOULKADIRI@doctorant.uca.fr</a></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><a href="mailto:ibrahimgoni02@gmail.com">ibrahimgoni02@gmail.com</a></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+33 7 49 93 78 63</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg><a href="https://ibgoni.github.io/">ibgoni.github.io</a></span>
   </div>
 </header>
-
-<h2>References</h2>
-<div class="refs">
-  <div>
-    <span class="rn">Vianney Dequiedt</span><br>
-    CERDI, Université Clermont Auvergne<br>
-    <a href="mailto:Vianney.DEQUIEDT@uca.fr">Vianney.DEQUIEDT@uca.fr</a>
-  </div>
-  <div>
-    <span class="rn">Pierre Biscaye</span><br>
-    CERDI, Université Clermont Auvergne<br>
-    <a href="mailto:Pierre.BISCAYE@uca.fr">Pierre.BISCAYE@uca.fr</a>
-  </div>
-</div>
-
-<h2>Education</h2>
-
-<div class="entry">
-  <div class="row"><div class="l org">Université Clermont Auvergne, CERDI</div><div class="r">Clermont-Ferrand, France</div></div>
-  <div class="row"><div class="l role">Ph.D. in Economics</div><div class="r">2025–present</div></div>
-  <div class="detail">Dissertation: <em>Digital Transitions, Agricultural Transformation, and Ecological Trade-offs in Sub-Saharan Africa</em><br>
-  Advisors: Vianney Dequiedt and Pierre Biscaye</div>
-</div>
-
-<div class="entry">
-  <div class="row"><div class="l org">Université Clermont Auvergne, School of Economics</div><div class="r">Clermont-Ferrand, France</div></div>
-  <div class="row"><div class="l role">M.Sc. in Development Economics, dual concentration</div><div class="r">2023–2025</div></div>
-  <div class="detail honors"><span class="conc">Economic Analysis of Development</span>: ranked 1st in class, highest honors<span class="sep">·</span><span class="conc">Development Project Analysis</span>: honors</div>
-</div>
-
-<div class="entry">
-  <div class="row"><div class="l org">University of Dschang</div><div class="r">Dschang, Cameroon</div></div>
-  <div class="row"><div class="l role">B.Sc. in Economic Engineering</div><div class="r">2021–2022</div></div>
-  <div class="detail honors">Ranked 1st in class, high honors</div>
-</div>
-
-<div class="entry">
-  <div class="row"><div class="l org">Sub-Regional Institute of Statistics and Applied Economics (ISSEA)</div><div class="r">Yaoundé, Cameroon</div></div>
-  <div class="row"><div class="l role">Advanced Technician Diploma in Statistics (two-year program)</div><div class="r">2019–2021</div></div>
-  <div class="detail honors">Ranked 1st in class, highest honors</div>
-</div>
-
-<p class="edu-note">Honors follow the French grading scale: highest honors = <em>mention très bien</em>; high honors = <em>mention bien</em>; honors = <em>mention assez bien</em>.</p>
 
 <h2>Research Fields</h2>
 <div class="kv"><div class="k">Primary</div><div class="v">Development economics, digital economics</div></div>
 <div class="kv"><div class="k">Secondary</div><div class="v">Agricultural and environmental economics, applied econometrics</div></div>
 
-<h2>Working Papers</h2>
+<h2>Education</h2>
 
-<div class="paper">
-  <div class="row"><div class="l"><a class="paper-title" href="https://www.dropbox.com/scl/fi/rnv7swxgvo017bnc5ren5/wired_for_growth_final_v.pdf?rlkey=cfdpk133fr5yhkbbj6zsefsr6&amp;dl=0">Wired for Growth? Submarine Cables, Inland Infrastructure, and Local Development in Africa</a></div><div class="r">October 2026</div></div>
-  <div class="abstract"><span class="lbl">Abstract:</span> Where does fast internet raise local economic activity? I study the 2009–2012 arrival of submarine fibre-optic cables in seventeen sub-Saharan African countries. Using a heterogeneity-robust difference-in-differences estimator, I compare locations within ten kilometres of the pre-existing terrestrial backbone with locations ten to twenty kilometres away in the same country, before and after cable arrival. Gridded GDP rises by 0.7 percent and night lights by 7.3 percent on average. Gains are larger near 3G or 4G towers and smaller farther from roads and the electricity transmission network, suggesting that inland last mile infrastructure helps determine who benefits from greater international bandwidth. To examine what these gains mean for households, I apply the same design to survey data. I also find suggestive evidence of increases in consumption and assets. The clearest change is a five-percentage-point increase in the share of working-age adults in non-agricultural work, with no detectable change in overall employment.<span class="pills"><a class="pill" href="https://www.dropbox.com/scl/fi/rnv7swxgvo017bnc5ren5/wired_for_growth_final_v.pdf?rlkey=cfdpk133fr5yhkbbj6zsefsr6&amp;dl=0">Draft PDF</a><a class="pill" href="https://ibgoni.github.io/research.html#wired-for-growth">Web page</a></span></div>
+<div class="e">
+  <div class="w">2025 – present<span class="sub">Clermont-Ferrand, France</span></div>
+  <div class="c">
+    <div><span class="ttl">Ph.D. in Economics</span>, Université Clermont Auvergne, CERDI</div>
+    <div class="line"><span class="tag">Thesis</span><em>Digital Transitions, Agricultural Transformation, and Ecological Trade-offs in Sub-Saharan Africa</em></div>
+    <div class="line"><span class="tag">Advisors</span><a class="lk" href="https://cerdi.uca.fr/version-francaise/unite/lequipe/annuaire/m-vianney-dequiedt">Vianney Dequiedt</a> and <a class="lk" href="https://www.pierrebiscaye.com/">Pierre Biscaye</a></div>
+  </div>
+</div>
+
+<div class="e">
+  <div class="w">2023 – 2025<span class="sub">Clermont-Ferrand, France</span></div>
+  <div class="c">
+    <div><span class="ttl">M.Sc. in Development Economics</span>, School of Economics, Université Clermont Auvergne</div>
+    <div class="line">Dual concentration:</div>
+    <div class="conc-row"><span class="conc">Economic Analysis of Development</span><span class="mid">—</span><span class="rank">1st in class</span><span class="mid">·</span>highest honors (<em>très bien</em>)</div>
+    <div class="conc-row"><span class="conc">Development Project Analysis</span><span class="mid">—</span>high honors (<em>bien</em>)</div>
+  </div>
+</div>
+
+<div class="e">
+  <div class="w">2021 – 2022<span class="sub">Dschang, Cameroon</span></div>
+  <div class="c">
+    <div><span class="ttl">B.Sc. in Economic Engineering</span>, University of Dschang</div>
+    <div class="line"><span class="rank">1st in class</span><span class="mid">·</span>high honors (<em>bien</em>)</div>
+  </div>
+</div>
+
+<div class="e last">
+  <div class="w">2019 – 2021<span class="sub">Yaoundé, Cameroon</span></div>
+  <div class="c">
+    <div><span class="ttl">Advanced Technician Diploma in Statistics</span> (two-year program), Sub-Regional Institute of Statistics and Applied Economics (ISSEA)</div>
+    <div class="line"><span class="rank">1st in class</span><span class="mid">·</span>highest honors (<em>très bien</em>)</div>
+  </div>
+</div>
+
+<h2>Working Paper</h2>
+
+<div class="e last">
+  <div class="w">October 2026<span class="sub">Draft available</span></div>
+  <div class="c">
+    <a class="ptitle" href="https://www.dropbox.com/scl/fi/rnv7swxgvo017bnc5ren5/wired_for_growth_final_v.pdf?rlkey=cfdpk133fr5yhkbbj6zsefsr6&amp;dl=0">Wired for Growth? Submarine Cables, Inland Infrastructure, and Local Development in Africa</a>
+    <div class="abs"><span class="lbl">Abstract.</span> Where does fast internet raise local economic activity? I study the 2009–2012 arrival of submarine fibre-optic cables in seventeen sub-Saharan African countries. Using a heterogeneity-robust difference-in-differences estimator, I compare locations within ten kilometres of the pre-existing terrestrial backbone with locations ten to twenty kilometres away in the same country, before and after cable arrival. Gridded GDP rises by 0.7 percent and night lights by 7.3 percent on average. Gains are larger near 3G or 4G towers and smaller farther from roads and the electricity transmission network, suggesting that inland last mile infrastructure helps determine who benefits from greater international bandwidth. To examine what these gains mean for households, I apply the same design to survey data. I also find suggestive evidence of increases in consumption and assets. The clearest change is a five-percentage-point increase in the share of working-age adults in non-agricultural work, with no detectable change in overall employment.</div>
+    <div class="pres"><span class="tag">Presented at</span>CSAE Conference, Oxford 2027 <span class="soon">(scheduled)</span><span class="sep">·</span>Kiel–CEPR–World Bank AEDC, Rome 2027 <span class="soon">(scheduled)</span><span class="sep">·</span>WADT Forum, Cotonou 2026<span class="sep">·</span>ICDE, Rouen 2026<span class="sep">·</span>CERDI 2025</div>
+    <div class="acts"><a class="pill solid" href="https://www.dropbox.com/scl/fi/rnv7swxgvo017bnc5ren5/wired_for_growth_final_v.pdf?rlkey=cfdpk133fr5yhkbbj6zsefsr6&amp;dl=0">Draft PDF</a><a class="pill" href="https://ibgoni.github.io/research.html#wired-for-growth">Web page</a><a class="pill" href="https://ibgoni.github.io/research.html#wired-for-growth-cite">Cite · BibTeX</a></div>
+  </div>
 </div>
 
 <h2>Work in Progress</h2>
 
-<div class="paper">
-  <div class="row"><div class="l"><span class="paper-title">Power Outages and Digital Payments: Evidence from Brazil</span></div><div class="r status">Draft in preparation</div></div>
-</div>
-
-<div class="paper">
-  <span class="paper-title">Collusion in Willingness to Pay Elicitation Mechanisms</span>
-  <div class="meta">with Sherry Banyout, Pierre Biscaye, Jules Gazeaud, and Nada Rostom</div>
-</div>
-
-<div class="paper">
-  <span class="paper-title">When the Internet’s Backbone Breaks: Submarine Cable Disruptions and Worker Access to Global Online Labor Markets</span>
-  <div class="meta">with Joël Cariolle</div>
-</div>
-
-<div class="paper">
-  <span class="paper-title">Climate Shocks and Price Dynamics: Does Market Integration Matter?</span>
-  <div class="meta">with Pierre Biscaye</div>
-</div>
-
-<div class="paper">
-  <span class="paper-title">Public Policies to Reduce the Impacts of the Food Sector on Biodiversity</span>
-  <div class="meta">with Céline Bonnet, Zohra Bouamra-Mechemache, Clélia Sirami, and Marine Coinon</div>
-</div>
-
-<h2>Presentations</h2>
-
-<div class="yr">
-  <div class="y">2027</div>
-  <div class="b">
-    <div>CSAE Conference: Economic Development in Africa, University of Oxford <span class="sched">(scheduled)</span></div>
-    <div>Kiel–CEPR–World Bank African Economic Development Conference, Rome <span class="sched">(scheduled)</span></div>
+<div class="e tight">
+  <div class="w">Draft in<br>preparation</div>
+  <div class="c">
+    <div class="ptitle">Power Outages and Digital Payments: Evidence from Brazil</div>
+    <div class="coau">Unplanned power cuts and payments through Pix, Brazil’s instant payment system</div>
   </div>
 </div>
-<div class="yr">
-  <div class="y">2026</div>
-  <div class="b">
-    <div>CERDI Internal Seminar, Université Clermont Auvergne</div>
-    <div>West African Digital Transformations Forum, Research Workshop, Cotonou (presenter and discussant)</div>
-    <div>6th International Conference on Development Economics (ICDE), AFEDEV, Rouen</div>
+
+<div class="e tight">
+  <div class="w">Data analysis</div>
+  <div class="c">
+    <div class="ptitle">Collusion in Willingness to Pay Elicitation Mechanisms</div>
+    <div class="coau">with Sherry Banyout, <a href="https://www.pierrebiscaye.com/">Pierre Biscaye</a>, <a href="https://www.julesgazeaud.com/">Jules Gazeaud</a>, and Nada Rostom</div>
   </div>
 </div>
-<div class="yr">
-  <div class="y">2025</div>
-  <div class="b"><div>CERDI Internal Seminar, Université Clermont Auvergne</div></div>
+
+<div class="e tight">
+  <div class="w">Data analysis</div>
+  <div class="c">
+    <div class="ptitle">When the Internet’s Backbone Breaks: Submarine Cable Disruptions and Worker Access to Global Online Labor Markets</div>
+    <div class="coau">with <a href="https://joelcariolle.github.io/">Joël Cariolle</a></div>
+  </div>
+</div>
+
+<div class="e tight">
+  <div class="w">Early stage</div>
+  <div class="c">
+    <div class="ptitle">Climate Shocks and Price Dynamics: Does Market Integration Matter?</div>
+    <div class="coau">with <a href="https://www.pierrebiscaye.com/">Pierre Biscaye</a></div>
+  </div>
+</div>
+
+<div class="e last">
+  <div class="w">Ongoing</div>
+  <div class="c">
+    <div class="ptitle">Public Policies to Reduce the Impacts of the Food Sector on Biodiversity</div>
+    <div class="coau">with <a href="https://www.tse-fr.eu/people/celine-bonnet">Céline Bonnet</a>, <a href="https://www.tse-fr.eu/people/zohra-bouamra-mechemache">Zohra Bouamra-Mechemache</a>, Clélia Sirami, and <a href="https://sites.google.com/view/marine-coinon">Marine Coinon</a></div>
+  </div>
 </div>
 
 <h2>Fellowships and Awards</h2>
 
-<div class="yr">
-  <div class="y">2027</div>
-  <div class="b">Conference travel grant, Kiel Institute for the World Economy</div>
+<div class="e tight">
+  <div class="w">2027</div>
+  <div class="c">Conference travel grant, Kiel Institute for the World Economy</div>
 </div>
-<div class="yr">
-  <div class="y">2023</div>
-  <div class="b">Eiffel Excellence Scholarship, French Ministry for Europe and Foreign Affairs</div>
-</div>
-
-<h2>Teaching Experience <a class="h2-note" href="https://ibgoni.github.io/teaching.html">Materials at ibgoni.github.io/teaching.html</a></h2>
-
-<div class="entry">
-  <div class="row"><div class="l"><span class="org">Impact Evaluation</span>, Université Clermont Auvergne, School of Economics</div><div class="r">2025–present</div></div>
-  <div class="row"><div class="l role">Teaching assistant (tutorials), Magistère in Development Economics, 3rd year</div></div>
-  <ul class="bul">
-    <li>Designed five tutorials (RCTs, RDD, DiD, matching, IV), each built on a published study replicated in Stata.<a class="pill" href="https://ibgoni.github.io/teaching/impact-evaluation/">Materials</a></li>
-  </ul>
+<div class="e last">
+  <div class="w">2023</div>
+  <div class="c">Eiffel Excellence Scholarship, French Ministry for Europe and Foreign Affairs</div>
 </div>
 
-<div class="entry">
-  <div class="row"><div class="l"><span class="org">Econometrics</span>, Université Clermont Auvergne, School of Economics</div><div class="r">2025–present</div></div>
-  <div class="row"><div class="l role">Teaching assistant (tutorials), Magistère, 3rd year (2026–27); M.Sc. in Development Economics, 1st year (2025–26)</div></div>
-  <ul class="bul">
-    <li>Five tutorials from the anatomy of OLS to instrumental variables, fixed effects, and dynamic panel GMM.<a class="pill" href="https://ibgoni.github.io/teaching/econometrics/">Materials</a></li>
-  </ul>
+<h2>Presentations</h2>
+
+<div class="e tight">
+  <div class="w">Mar 2027<span class="sub">Oxford, UK</span></div>
+  <div class="c"><a class="lk" href="https://csae.web.ox.ac.uk/csae-conference-2027">CSAE Conference: Economic Development in Africa</a>, University of Oxford <span class="soon">(scheduled)</span></div>
+</div>
+<div class="e tight">
+  <div class="w">Jan 2027<span class="sub">Rome, Italy</span></div>
+  <div class="c">Kiel–CEPR–World Bank African Economic Development Conference <span class="soon">(scheduled)</span></div>
+</div>
+<div class="e tight">
+  <div class="w">Nov 2026<span class="sub">Clermont-Ferrand</span></div>
+  <div class="c">CERDI Internal Seminar, Université Clermont Auvergne</div>
+</div>
+<div class="e tight">
+  <div class="w">Jul 2026<span class="sub">Cotonou, Benin</span></div>
+  <div class="c">West African Digital Transformations Forum, research workshop <span class="role">(presenter and discussant)</span></div>
+</div>
+<div class="e tight">
+  <div class="w">Jul 2026<span class="sub">Rouen, France</span></div>
+  <div class="c">6th International Conference on Development Economics (ICDE), AFEDEV</div>
+</div>
+<div class="e last">
+  <div class="w">2025<span class="sub">Clermont-Ferrand</span></div>
+  <div class="c">CERDI Internal Seminar, Université Clermont Auvergne</div>
 </div>
 
-<div class="entry">
-  <div class="row"><div class="l"><span class="org">Development Economics Seminar</span>, Université Clermont Auvergne, School of Economics</div><div class="r">2025–2026</div></div>
-  <div class="row"><div class="l role">Doctoral tutor, M.Sc. in Development Economics, 2nd year, Economic Analysis track</div></div>
-  <ul class="bul">
-    <li>Prepared student presenters and discussants of recent research papers in development economics.<a class="pill" href="https://ibgoni.github.io/teaching/development-seminar/">Syllabus</a></li>
-  </ul>
+<h2>Teaching Experience</h2>
+<p class="sec-note">Materials online at <a href="https://ibgoni.github.io/teaching.html">ibgoni.github.io/teaching</a></p>
+
+<div class="e">
+  <div class="w">2025 – present</div>
+  <div class="c">
+    <div class="t"><div class="l"><span class="ttl">Impact Evaluation</span>, School of Economics, Université Clermont Auvergne</div><div class="r"><a class="pill" href="https://ibgoni.github.io/teaching/impact-evaluation/">Materials</a></div></div>
+    <div class="role">Teaching assistant (tutorials), Magistère in Development Economics, 3rd year</div>
+    <ul class="b"><li>Designed five tutorials (RCTs, RDD, DiD, matching, IV), each built on a published study replicated in Stata.</li></ul>
+  </div>
 </div>
 
+<div class="e">
+  <div class="w">2025 – present</div>
+  <div class="c">
+    <div class="t"><div class="l"><span class="ttl">Econometrics</span>, School of Economics, Université Clermont Auvergne</div><div class="r"><a class="pill" href="https://ibgoni.github.io/teaching/econometrics/">Materials</a></div></div>
+    <div class="role">Teaching assistant (tutorials), Magistère in Development Economics, 3rd year (2026–27);<br>M.Sc. in Development Economics, 1st year (2025–26)</div>
+    <ul class="b"><li>Five tutorials from the anatomy of OLS to instrumental variables, fixed effects, and dynamic panel GMM.</li></ul>
+  </div>
+</div>
+
+<div class="e last">
+  <div class="w">2025 – 2026</div>
+  <div class="c">
+    <div class="t"><div class="l"><span class="ttl">Development Economics Seminar</span>, School of Economics, Université Clermont Auvergne</div><div class="r"><a class="pill" href="https://ibgoni.github.io/teaching/development-seminar/">Syllabus</a></div></div>
+    <div class="role">Doctoral tutor, M.Sc. in Development Economics, 2nd year, Economic Analysis track</div>
+    <ul class="b"><li>Prepared student presenters and discussants of recent research papers in development economics.</li></ul>
+  </div>
+</div>
 
 <h2>Research Experience</h2>
 
-<div class="entry">
-  <div class="row"><div class="l org">Toulouse School of Economics and INRAE</div><div class="r">Toulouse, France</div></div>
-  <div class="row"><div class="l role">Research Assistant</div><div class="r">April–September 2025</div></div>
-  <ul class="bul">
-    <li>Co-authored a paper on public policies to internalize the food sector’s impacts on biodiversity: literature review, construction and cleaning of the datasets, drafting of manuscript sections.</li>
-  </ul>
+<div class="e">
+  <div class="w">Apr – Sep 2025<span class="sub">Toulouse, France</span></div>
+  <div class="c">
+    <div><span class="ttl">Research Assistant</span>, Toulouse School of Economics and INRAE</div>
+    <ul class="b"><li>Co-authored a paper on public policies to internalize the food sector’s impacts on biodiversity: literature review, construction and cleaning of the datasets, drafting of manuscript sections.</li></ul>
+  </div>
 </div>
 
-<div class="entry">
-  <div class="row"><div class="l org">CERDI, CNRS</div><div class="r">Clermont-Ferrand, France</div></div>
-  <div class="row"><div class="l role">Research Assistant</div><div class="r">May–August 2024</div></div>
-  <ul class="bul">
-    <li>Built a historical cross-country database on island colonization from archival and administrative sources, documented every source, and analyzed it with multiple correspondence analysis and hierarchical clustering.</li>
-  </ul>
+<div class="e last">
+  <div class="w">May – Aug 2024<span class="sub">Clermont-Ferrand, France</span></div>
+  <div class="c">
+    <div><span class="ttl">Research Assistant</span>, CERDI, CNRS</div>
+    <ul class="b"><li>Built a historical cross-country database on island colonization from archival and administrative sources, documented every source, and analyzed it with multiple correspondence analysis and hierarchical clustering.</li></ul>
+  </div>
 </div>
 
 <h2>Professional Experience</h2>
 
-<div class="entry">
-  <div class="row"><div class="l org">Ministry of Finance</div><div class="r">Yaoundé, Cameroon</div></div>
-  <div class="row"><div class="l role">Statistician</div><div class="r">2022–2023</div></div>
-  <ul class="bul">
-    <li>Retrieved, reconciled, and analyzed national budgetary microdata and administrative records; prepared financial reports for government oversight committees.</li>
-  </ul>
+<div class="e">
+  <div class="w">2022 – 2023<span class="sub">Yaoundé, Cameroon</span></div>
+  <div class="c">
+    <div><span class="ttl">Statistician</span>, Ministry of Finance</div>
+    <ul class="b"><li>Retrieved, reconciled, and analyzed national budgetary microdata and administrative records; prepared financial reports for government oversight committees.</li></ul>
+  </div>
 </div>
 
-<div class="entry">
-  <div class="row"><div class="l org">National Institute of Statistics</div><div class="r">Yaoundé, Cameroon</div></div>
-  <div class="row"><div class="l role">Data Analyst Intern</div><div class="r">March–July 2021</div></div>
-  <ul class="bul">
-    <li>Mapped the socio-spatial profile of firms in Douala in QGIS: geocoded establishments, built performance indicators, and analyzed the spatial determinants of firm location.</li>
-  </ul>
+<div class="e last">
+  <div class="w">Mar – Jul 2021<span class="sub">Yaoundé, Cameroon</span></div>
+  <div class="c">
+    <div><span class="ttl">Data Analyst Intern</span>, National Institute of Statistics</div>
+    <ul class="b"><li>Mapped the socio-spatial profile of firms in Douala in QGIS: geocoded establishments, built performance indicators, and analyzed the spatial determinants of firm location.</li></ul>
+  </div>
 </div>
 
 <h2>Skills and Languages</h2>
+<div class="kv"><div class="k">Methods</div><div class="v">Difference-in-differences with staggered adoption, instrumental variables, regression discontinuity, randomized experiments, panel and count-data models, geospatial analysis</div></div>
 <div class="kv"><div class="k">Programming</div><div class="v">Stata (advanced), R, Python (web scraping, geospatial processing), QGIS, SPSS, LaTeX</div></div>
-<div class="kv"><div class="k">Data</div><div class="v">Construction and cleaning of large microdata, geospatial, historical, and cross-country datasets; reproducible workflows</div></div>
+<div class="kv"><div class="k">Data</div><div class="v">Satellite and geospatial data (night lights, gridded GDP, infrastructure networks), household surveys, administrative and archival records; reproducible workflows</div></div>
 <div class="kv"><div class="k">Languages</div><div class="v">French (native), English (professional), Arabic (basic)</div></div>
 
-
+<h2>References</h2>
+<div class="refs">
+  <div>
+    <span class="tag">Ph.D. advisor</span><br>
+    <span class="rn"><a href="https://cerdi.uca.fr/version-francaise/unite/lequipe/annuaire/m-vianney-dequiedt">Vianney Dequiedt</a></span><br>
+    Professor of Economics<br>
+    Université Clermont Auvergne, CERDI<br>
+    Scientific Director, FERDI<br>
+    <span class="rmail"><a href="mailto:Vianney.DEQUIEDT@uca.fr">Vianney.DEQUIEDT@uca.fr</a></span>
+  </div>
+  <div>
+    <span class="tag">Ph.D. advisor</span><br>
+    <span class="rn"><a href="https://www.pierrebiscaye.com/">Pierre Biscaye</a></span><br>
+    Junior Professor of Economics<br>
+    Université Clermont Auvergne, CERDI<br>
+    <span class="fr"><em>Chaire de professeur junior</em></span><br>
+    <span class="rmail"><a href="mailto:Pierre.BISCAYE@uca.fr">Pierre.BISCAYE@uca.fr</a></span>
+  </div>
+</div>
 
 </body>
 </html>

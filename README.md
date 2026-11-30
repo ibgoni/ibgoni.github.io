@@ -41,11 +41,12 @@ components in `_includes/`.
 - **Fonts**: Fraunces (titles), Source Serif 4 (text) and Source Sans 3
   (labels) are served from `assets/fonts/` as variable fonts under the SIL
   Open Font License; no request goes to Google Fonts.
-- **CV**: edit `assets/cv/cv-source.html` (Harvard-style layout, EB Garamond
-  in `assets/cv/fonts/`), open it in Chrome, print to PDF (A4, default
-  margins, no browser headers/footers, background graphics on) and replace
-  `assets/cv/Ibrahim_Goni_CV.pdf`. Full instructions are in a comment
-  at the top of the source file.
+- **CV**: edit `assets/cv/cv-source.html` (same fonts and colours as the
+  site; static font files in `assets/cv/fonts/`), then rebuild the PDF from
+  the repository root with `node _tools/build_cv.js` followed by
+  `python _tools/cv_metadata.py` (A4, bookmarks, tagged PDF, document
+  properties). Printing the source to PDF from Chrome also works (A4,
+  default margins, no browser headers/footers, background graphics on).
 - **Photo**: replace `assets/img/portrait.jpg` (keep the same filename).
 
 ## Teaching materials
