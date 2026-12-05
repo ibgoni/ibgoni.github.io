@@ -141,32 +141,26 @@ list:
     have differed had we not implemented this robust protocol.
   topics: [methods]
 
-- id: cable-disruptions
+- id: cable-failure
   section: progress
-  title: "When the Internet’s Backbone Breaks: Submarine Cable Disruptions and Worker Access to Global Online Labor Markets"
+  title: "Submarine Cable Failure and Local Economic Activity: Evidence from West Africa"
   coauthors:
     - name: Joël Cariolle
       affiliation: FERDI
       url: https://joelcariolle.github.io/
   status: Data analysis in progress
   abstract: >-
-    Digital trade is often framed as weightless, yet worker-side access to
-    global online labor markets may still depend on fragile cross-border
-    internet infrastructure. I study that dependence by constructing a new
-    audited global database of submarine cable disruptions and merging it
-    to daily worker-country observations from the Online Labour Index. The
-    worker panel covers 214 countries from June 2017 to September 2024 and
-    overlaps with 103 verified or partially verified submarine disruptions
-    in 63 countries. In country-by-day Poisson models with country and day
-    fixed effects, observed worker-side platform participation falls by
-    about 7 percent within 14 days of a disruption and by about 11 percent
-    over the reported outage or repair window. Effects are much larger for
-    multi-cable events and are concentrated in software, creative, and
-    sales occupations, while buyer-country activity does not decline. I
-    interpret these estimates as reduced-form evidence that the
-    reliability of international connectivity is a binding short-run input
-    into worker access to global digital labor markets.
-  topics: [digital, labor]
+    On 14 March 2024, four submarine cables were cut off Abidjan, and West
+    African operators lost part of their international connectivity for up
+    to eight weeks. Depending on their cable routes, operators of the same
+    country lost very different amounts. We assign each 10-kilometer cell
+    the losses of the operators whose antennas it hosts and compare cells
+    within countries. Mobile connections slowed where losses were larger,
+    but night lights did not dim measurably more, during the outage or
+    after the repairs, including in cities. Several operators that kept
+    their connectivity gained traffic, consistent with users switching
+    networks.
+  topics: [digital]
 
 - id: climate-prices
   section: progress
