@@ -198,13 +198,17 @@
   .kv > .v { padding: 0 0 2.6pt var(--gutter); }
 
   /* references */
-  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; padding-left: calc(var(--label) + var(--gutter)); break-inside: avoid; }
-  .refs .rn { font-weight: 600; color: var(--ink); }
-  .refs .rn a { color: var(--navy); }
-  .refs div { font-size: 9pt; line-height: 1.42; }
-  .refs .fr { color: var(--muted); }
-  .refs .rmail { font-family: "Source Sans 3", sans-serif; font-size: 8.2pt; }
-  .refs .rmail a { color: var(--navy); }
+  /* references: role in the label column, name and e-mail, then titles */
+  .ref { display: grid; grid-template-columns: var(--label) 1fr; break-inside: avoid; }
+  .ref > .k {
+    font-family: "Source Sans 3", sans-serif; font-size: 7.9pt; font-weight: 600; color: var(--navy);
+    text-align: right; padding: 1.6pt var(--gutter) 0 0;
+  }
+  .ref > .v { padding: 0 0 4.6pt var(--gutter); }
+  .ref .rn { font-weight: 600; color: var(--navy); }
+  .ref .rt { font-size: 9pt; line-height: 1.4; color: var(--muted); }
+  .ref .rmail { font-family: "Source Sans 3", sans-serif; font-size: 8.2pt; }
+  .ref .rmail a { color: var(--navy); }
 </style>
 </head>
 <body>
@@ -433,22 +437,25 @@
 <div class="kv"><div class="k">Languages</div><div class="v">French (native), English (professional), Arabic (basic)</div></div>
 
 <h2>References</h2>
-<div class="refs">
-  <div>
-    <span class="tag">Ph.D. advisor</span><br>
-    <span class="rn"><a href="https://cerdi.uca.fr/version-francaise/unite/lequipe/annuaire/m-vianney-dequiedt">Vianney Dequiedt</a></span><br>
-    Professor of Economics<br>
-    Université Clermont Auvergne, CERDI<br>
-    Scientific Director, FERDI<br>
-    <span class="rmail"><a href="mailto:Vianney.DEQUIEDT@uca.fr">Vianney.DEQUIEDT@uca.fr</a></span>
+<div class="ref">
+  <div class="k">Ph.D. advisor</div>
+  <div class="v">
+    <div class="t"><div class="l"><a class="rn" href="https://cerdi.uca.fr/version-francaise/unite/lequipe/annuaire/m-vianney-dequiedt">Vianney Dequiedt</a></div><div class="r rmail"><a href="mailto:Vianney.DEQUIEDT@uca.fr">Vianney.DEQUIEDT@uca.fr</a></div></div>
+    <div class="rt">Professor of Economics, Université Clermont Auvergne, CERDI<span class="mid">·</span>Scientific Director, FERDI</div>
   </div>
-  <div>
-    <span class="tag">Ph.D. advisor</span><br>
-    <span class="rn"><a href="https://www.pierrebiscaye.com/">Pierre Biscaye</a></span><br>
-    Junior Professor of Economics<br>
-    Université Clermont Auvergne, CERDI<br>
-    <span class="fr"><em>Chaire de professeur junior</em></span><br>
-    <span class="rmail"><a href="mailto:Pierre.BISCAYE@uca.fr">Pierre.BISCAYE@uca.fr</a></span>
+</div>
+<div class="ref">
+  <div class="k">Ph.D. advisor</div>
+  <div class="v">
+    <div class="t"><div class="l"><a class="rn" href="https://www.pierrebiscaye.com/">Pierre Biscaye</a></div><div class="r rmail"><a href="mailto:Pierre.BISCAYE@uca.fr">Pierre.BISCAYE@uca.fr</a></div></div>
+    <div class="rt">Junior Professor of Economics (<em>chaire de professeur junior</em>), Université Clermont Auvergne, CERDI</div>
+  </div>
+</div>
+<div class="ref">
+  <div class="k">Coauthor</div>
+  <div class="v">
+    <div class="t"><div class="l"><a class="rn" href="https://joelcariolle.github.io/">Joël Cariolle</a></div><div class="r rmail"><a href="mailto:joel.cariolle@ferdi.fr">joel.cariolle@ferdi.fr</a></div></div>
+    <div class="rt">Research Officer, FERDI<span class="mid">·</span>Affiliate Researcher, CERDI, Université Clermont Auvergne</div>
   </div>
 </div>
 
